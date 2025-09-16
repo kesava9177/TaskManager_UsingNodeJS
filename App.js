@@ -1,14 +1,14 @@
 const connectdb=require('./Db/connect');
 const express=require('express');
 const router=require('./routes/tasks');
+const notFound=require('./middleware/notFound');
 require('dotenv').config();
 const app=express();
-
+app.use(express.static('./public'));
 app.use(express.json());
-app.get('/',(req,res)=>{
-    res.send('Hello World');
-})
+
 app.use('/api/v1/tasks',router);
+app.use(notFound);
 
 const port=3000;
 
